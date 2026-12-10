@@ -3,34 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QRgawi — 빠르고 깔끔한 QR 코드 생성기</title>
+  <title>QR 가위 — 빠르고 깔끔한 QR 코드 생성기</title>
   <meta name="description" content="URL, 텍스트, Wi-Fi, 이메일, 전화번호를 브라우저에서 즉시 QR 코드로 변환하고 PNG 또는 SVG로 다운로드하세요." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='5' y='5' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='7.5' y='7.5' width='4' height='4' rx='1' fill='%230f172a'/%3E%3Crect x='18' y='5' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='20.5' y='7.5' width='4' height='4' rx='1' fill='%230f172a'/%3E%3Crect x='5' y='18' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='7.5' y='20.5' width='4' height='4' rx='1' fill='%230f172a'/%3E%3Crect x='18' y='18' width='4' height='4' rx='1' fill='%2338bdf8'/%3E%3Crect x='23' y='23' width='4' height='4' rx='1' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f39f6'/%3E%3Crect x='5' y='5' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='7.5' y='7.5' width='4' height='4' rx='1' fill='%234f39f6'/%3E%3Crect x='18' y='5' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='20.5' y='7.5' width='4' height='4' rx='1' fill='%234f39f6'/%3E%3Crect x='5' y='18' width='9' height='9' rx='2' fill='%23ffffff'/%3E%3Crect x='7.5' y='20.5' width='4' height='4' rx='1' fill='%234f39f6'/%3E%3Crect x='18' y='18' width='4' height='4' rx='1' fill='%23c7d2fe'/%3E%3Crect x='23' y='23' width='4' height='4' rx='1' fill='%23c7d2fe'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span class="accent"></span>
-        </div>
-        <div>
-          <h1>QRgawi</h1>
-          <p>서버 전송 없이 브라우저에서 바로 만드는 QR 코드</p>
-        </div>
-      </div>
-      <div class="topbar-badge">qr.gawi.cc</div>
-    </header>
+  <header class="gawi-header">
+    <div>
+      <h1>QR 가위</h1>
+      <p>링크, Wi-Fi, 연락처를 깔끔한 QR 코드로 만드세요</p>
+    </div>
 
-    <main class="workspace">
-      <section class="panel controls-panel" aria-label="QR 코드 설정">
-        <div class="mode-tabs" role="tablist" aria-label="입력 유형">
-          <button type="button" class="mode-tab is-active" data-mode="text" role="tab" aria-selected="true">URL / 텍스트</button>
-          <button type="button" class="mode-tab" data-mode="wifi" role="tab" aria-selected="false">Wi-Fi</button>
-          <button type="button" class="mode-tab" data-mode="email" role="tab" aria-selected="false">이메일</button>
-          <button type="button" class="mode-tab" data-mode="tel" role="tab" aria-selected="false">전화 / 문자</button>
-        </div>
+    <nav class="tool-tabs" aria-label="QR 유형">
+      <button type="button" class="mode-tab" data-mode="text" aria-pressed="true">URL / 텍스트</button>
+      <button type="button" class="mode-tab" data-mode="wifi" aria-pressed="false">Wi-Fi</button>
+      <button type="button" class="mode-tab" data-mode="email" aria-pressed="false">이메일</button>
+      <button type="button" class="mode-tab" data-mode="tel" aria-pressed="false">전화 / 문자</button>
+    </nav>
+
+    <div class="gawi-header-actions">
+      <nav class="gawi-nav" aria-label="가위 도구">
+        <a href="https://image.gawi.cc/">이미지 가위</a>
+        <a href="https://pdf.gawi.cc/">PDF 가위</a>
+        <a href="/" aria-current="page">QR 가위</a>
+      </nav>
+      <span class="gawi-privacy">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        서버 전송 없음
+      </span>
+    </div>
+  </header>
+
+  <main class="gawi-main">
+    <div class="controls-column">
+      <section class="panel" aria-label="내용 입력">
+        <h2 class="step-heading"><span class="step-badge">01</span>내용 입력</h2>
 
         <div class="mode-panels">
           <!-- URL / Text -->
@@ -40,7 +51,7 @@
             <div class="quick-chips">
               <button type="button" class="chip" data-sample="https://qr.gawi.cc">qr.gawi.cc</button>
               <button type="button" class="chip" data-sample="https://gawi.cc">gawi.cc</button>
-              <button type="button" class="chip" data-sample="안녕하세요! QRgawi로 만든 QR 코드입니다.">한글 테스트</button>
+              <button type="button" class="chip" data-sample="안녕하세요! QR 가위로 만든 QR 코드입니다.">한글 테스트</button>
             </div>
           </div>
 
@@ -72,7 +83,7 @@
 
           <!-- Email -->
           <div class="mode-pane" data-pane="email">
-            <div class="field-row">
+            <div class="field-row first-row">
               <label class="field-label" for="email-to">받는 이메일</label>
               <input id="email-to" type="email" placeholder="hello@gawi.cc" />
             </div>
@@ -107,111 +118,107 @@
             </div>
           </div>
         </div>
+      </section>
 
-        <hr class="divider" />
+      <section class="panel" aria-label="디자인 및 옵션">
+        <div class="section-header">
+          <h2 class="step-heading"><span class="step-badge">02</span>디자인 및 옵션</h2>
+          <div class="palette-dots" aria-label="색상 프리셋">
+            <button type="button" class="palette-btn" data-fg="#0f172a" data-bg="#ffffff" title="클래식 블랙" style="--fg:#0f172a; --bg:#ffffff;"></button>
+            <button type="button" class="palette-btn" data-fg="#4f39f6" data-bg="#eef2ff" title="가위 인디고" style="--fg:#4f39f6; --bg:#eef2ff;"></button>
+            <button type="button" class="palette-btn" data-fg="#047857" data-bg="#ecfdf5" title="에메랄드" style="--fg:#047857; --bg:#ecfdf5;"></button>
+            <button type="button" class="palette-btn" data-fg="#be123c" data-bg="#fff1f2" title="로즈" style="--fg:#be123c; --bg:#fff1f2;"></button>
+            <button type="button" class="palette-btn" data-fg="#f8fafc" data-bg="#0f172a" title="다크 반전" style="--fg:#f8fafc; --bg:#0f172a;"></button>
+          </div>
+        </div>
 
-        <div class="style-section">
-          <div class="section-header">
-            <h2>디자인 및 옵션</h2>
-            <div class="palette-dots" aria-label="색상 프리셋">
-              <button type="button" class="palette-btn" data-fg="#0f172a" data-bg="#ffffff" title="클래식 블랙" style="--fg:#0f172a; --bg:#ffffff;"></button>
-              <button type="button" class="palette-btn" data-fg="#1d4ed8" data-bg="#eff6ff" title="블루" style="--fg:#1d4ed8; --bg:#eff6ff;"></button>
-              <button type="button" class="palette-btn" data-fg="#047857" data-bg="#ecfdf5" title="에메랄드" style="--fg:#047857; --bg:#ecfdf5;"></button>
-              <button type="button" class="palette-btn" data-fg="#be123c" data-bg="#fff1f2" title="로즈" style="--fg:#be123c; --bg:#fff1f2;"></button>
-              <button type="button" class="palette-btn" data-fg="#f8fafc" data-bg="#0f172a" title="다크 반전" style="--fg:#f8fafc; --bg:#0f172a;"></button>
+        <div class="options-grid">
+          <div class="option-item">
+            <label class="field-label" for="opt-fg">QR 색상</label>
+            <div class="color-input-wrap">
+              <input id="opt-fg" type="color" value="#0f172a" />
+              <span id="opt-fg-hex">#0F172A</span>
             </div>
           </div>
 
-          <div class="options-grid">
-            <div class="option-item">
-              <label class="field-label" for="opt-fg">QR 색상</label>
-              <div class="color-input-wrap">
-                <input id="opt-fg" type="color" value="#0f172a" />
-                <span id="opt-fg-hex">#0F172A</span>
-              </div>
-            </div>
-
-            <div class="option-item">
-              <label class="field-label" for="opt-bg">배경 색상</label>
-              <div class="color-input-wrap">
-                <input id="opt-bg" type="color" value="#ffffff" />
-                <span id="opt-bg-hex">#FFFFFF</span>
-              </div>
-            </div>
-
-            <div class="option-item">
-              <label class="field-label" for="opt-shape">모듈 모양</label>
-              <select id="opt-shape">
-                <option value="square" selected>기본 사각형</option>
-                <option value="rounded">둥근 사각형</option>
-                <option value="dots">원형 도트</option>
-              </select>
-            </div>
-
-            <div class="option-item">
-              <label class="field-label" for="opt-ecl">오류 복원율</label>
-              <select id="opt-ecl">
-                <option value="L">L (7% · 조밀함 최소)</option>
-                <option value="M" selected>M (15% · 표준)</option>
-                <option value="Q">Q (25% · 높음)</option>
-                <option value="H">H (30% · 최대)</option>
-              </select>
-            </div>
-
-            <div class="option-item">
-              <label class="field-label" for="opt-margin">여백: <strong id="opt-margin-val">3</strong></label>
-              <input id="opt-margin" type="range" min="0" max="6" step="1" value="3" />
-            </div>
-
-            <div class="option-item">
-              <label class="field-label" for="opt-size">PNG 해상도</label>
-              <select id="opt-size">
-                <option value="256">256 × 256 px</option>
-                <option value="512" selected>512 × 512 px</option>
-                <option value="1024">1024 × 1024 px</option>
-                <option value="2048">2048 × 2048 px</option>
-              </select>
+          <div class="option-item">
+            <label class="field-label" for="opt-bg">배경 색상</label>
+            <div class="color-input-wrap">
+              <input id="opt-bg" type="color" value="#ffffff" />
+              <span id="opt-bg-hex">#FFFFFF</span>
             </div>
           </div>
 
-          <label class="checkbox-row">
-            <input id="opt-transparent" type="checkbox" />
-            <span>투명 배경으로 내보내기 (PNG / SVG)</span>
-          </label>
+          <div class="option-item">
+            <label class="field-label" for="opt-shape">모듈 모양</label>
+            <select id="opt-shape">
+              <option value="square" selected>기본 사각형</option>
+              <option value="rounded">둥근 사각형</option>
+              <option value="dots">원형 도트</option>
+            </select>
+          </div>
+
+          <div class="option-item">
+            <label class="field-label" for="opt-ecl">오류 복원율</label>
+            <select id="opt-ecl">
+              <option value="L">L (7% · 조밀함 최소)</option>
+              <option value="M" selected>M (15% · 표준)</option>
+              <option value="Q">Q (25% · 높음)</option>
+              <option value="H">H (30% · 최대)</option>
+            </select>
+          </div>
+
+          <div class="option-item">
+            <label class="field-label" for="opt-margin">여백: <strong id="opt-margin-val">3</strong></label>
+            <input id="opt-margin" type="range" min="0" max="6" step="1" value="3" />
+          </div>
+
+          <div class="option-item">
+            <label class="field-label" for="opt-size">PNG 해상도</label>
+            <select id="opt-size">
+              <option value="256">256 × 256 px</option>
+              <option value="512" selected>512 × 512 px</option>
+              <option value="1024">1024 × 1024 px</option>
+              <option value="2048">2048 × 2048 px</option>
+            </select>
+          </div>
         </div>
+
+        <label class="checkbox-row">
+          <input id="opt-transparent" type="checkbox" />
+          <span>투명 배경으로 내보내기 (PNG / SVG)</span>
+        </label>
       </section>
+    </div>
 
-      <section class="panel preview-panel" aria-label="미리보기 및 다운로드">
-        <div class="preview-stage" id="preview-stage">
-          <div id="qr-container" class="qr-container" aria-live="polite"></div>
-          <p id="qr-empty" class="qr-empty" hidden>내용을 입력하면 QR 코드가 즉시 생성됩니다.</p>
-          <p id="qr-error" class="qr-error" hidden></p>
-        </div>
+    <section class="panel preview-panel" aria-label="미리보기 및 저장">
+      <h2 class="step-heading"><span class="step-badge">03</span>미리보기 및 저장</h2>
 
-        <div class="meta-bar" id="meta-bar">
-          <span class="meta-pill" id="meta-version">Version -</span>
-          <span class="meta-pill" id="meta-modules">- × -</span>
-          <span class="meta-pill" id="meta-bytes">0 bytes</span>
-        </div>
+      <div class="preview-stage" id="preview-stage">
+        <div id="qr-container" class="qr-container" aria-live="polite"></div>
+        <p id="qr-empty" class="qr-empty" hidden>내용을 입력하면 QR 코드가 즉시 생성됩니다.</p>
+        <p id="qr-error" class="qr-error" hidden></p>
+      </div>
 
-        <div class="payload-preview">
-          <span class="payload-label">인코딩 문자열</span>
-          <code id="payload-text">https://qr.gawi.cc</code>
-        </div>
+      <div class="meta-bar" id="meta-bar">
+        <span class="meta-pill" id="meta-version">Version -</span>
+        <span class="meta-pill" id="meta-modules">- × -</span>
+        <span class="meta-pill" id="meta-bytes">0 bytes</span>
+      </div>
 
-        <div class="download-actions">
-          <button type="button" id="btn-download-png" class="btn btn-primary">PNG 다운로드</button>
-          <button type="button" id="btn-download-svg" class="btn btn-secondary">SVG 다운로드</button>
-          <button type="button" id="btn-copy-png" class="btn btn-ghost">이미지 복사</button>
-        </div>
-        <p id="toast" class="toast" role="status" aria-live="polite"></p>
-      </section>
-    </main>
+      <div class="payload-preview">
+        <span class="payload-label">인코딩 문자열</span>
+        <code id="payload-text">https://qr.gawi.cc</code>
+      </div>
 
-    <footer class="footer">
-      <span>QRgawi · 100% 클라이언트 사이드 생성 · 입력 데이터는 외부로 전송되지 않습니다.</span>
-    </footer>
-  </div>
+      <div class="download-actions">
+        <button type="button" id="btn-download-png" class="btn btn-primary">PNG 다운로드</button>
+        <button type="button" id="btn-download-svg" class="btn btn-secondary">SVG 다운로드</button>
+        <button type="button" id="btn-copy-png" class="btn btn-ghost">이미지 복사</button>
+      </div>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </section>
+  </main>
 
   <script src="qr.js"></script>
   <script src="app.js"></script>

@@ -258,8 +258,7 @@
       state.mode = mode;
       els.tabs.forEach((t) => {
         const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
+        t.setAttribute("aria-pressed", String(active));
       });
       els.panes.forEach((pane) => {
         pane.classList.toggle("is-active", pane.dataset.pane === mode);
