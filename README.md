@@ -1,6 +1,6 @@
 # QRgawi
 
-서버 전송 없이 브라우저에서 바로 QR 코드를 생성하고 PNG / SVG로 저장할 수 있는 정적 웹 앱입니다. (`https://qr.gawi.cc`)
+서버 전송 없이 브라우저에서 바로 QR 코드를 생성하고 PNG / SVG로 저장할 수 있는 정적 웹 앱입니다. (`https://qr.uosdesk.org`)
 
 ## 주요 기능
 
